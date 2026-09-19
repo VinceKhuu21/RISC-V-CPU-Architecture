@@ -1,0 +1,189 @@
+`timescale 1ns/1ps
+
+module Cpu (
+    input logic clk, rst
+  
+
+);
+    wire[31:0 ]instruction;
+    //PC
+    //Decide next PC based off jump, default is +4
+    //Needs a mux/some selector for +4/new address(loaded)
+    reg[31:0] pc;
+
+    logic [31:0] pc_next;
+
+    wire [31:0] pc_second_add;
+
+    //Control
+    wire reg_write;
+    wire mem_write;
+    wire pc_source;
+    wire [1:0]second_add_source;
+    wire [1:0] write_back_source;
+    //+4 or load 2nd add?
+    
+    //This should be 32 bits
+   /*
+    mux PC_Sel(
+        .a(pc + 4),
+        .b(pc_second_add),
+        .sel(pc_source),
+        .out(pc_next)
+    ); */
+
+    always_comb begin : PC_select
+        case (pc_source)
+            0: pc_next = pc + 4;
+            1: pc_next = pc_second_add;
+            default: pc_next = 0;
+        endcase
+    end
+
+    //2nd add decoder
+
+
+    wire [31:0] pcAdd;
+    //PC
+    program_counter PC(
+        .clk(clk),
+        .reset(rst),
+        .next_pc(pc_next),
+        .pc(pcAdd)
+    );
+
+    //Get instruction from instruction memory
+    InstructionMemory InstMem(
+        .address(pcAdd),
+        .instruction(instruction)
+    );
+
+    wire zero, alu_last;
+    wire [2:0] imm_source;
+    wire [3:0] alu_ctrl;
+
+    Control Control(
+        .op(instruction[6:0]),
+        .funct3(instruction[14:12]),
+        .funct7(instruction[31:25]),
+
+        //Branch
+        .pc_source(pc_source),
+        .second_add_source(second_add_source),
+
+        //Alu stuff
+        .alu_zero(zero),
+        .alu_last_bit(alu_last),
+
+        //Alu operation
+        .alu_control(alu_ctrl),
+        //not sure where imm source is driven yet
+        .imm_source(imm_source),
+        .write_back_source(write_back_source),
+
+        .reg_write(reg_write),
+        .mem_write(mem_write)
+    );
+
+    //Reg file
+    logic [4:0] reg1;
+    assign reg1 = instruction[19:15];
+
+    logic [4:0] reg2;
+    assign reg2 = instruction[24:20];
+
+    logic [4:0] dest_reg;
+    assign dest_reg = instruction[11:7];
+    
+    wire [31:0] read1;
+    wire [31:0] read2;
+    
+    logic [31:0] write_data;
+    logic w_valid;
+
+    Registers Registers(
+
+        .clk(clk),
+        .rst(rst),
+
+        .add1(reg1),
+        .add2(reg2),
+        .add3(dest_reg),
+        //.enable(w_valid & reg_write),
+        .enable(reg_write),
+        .writeData(write_data),
+        
+        .read1(read1),
+        .read2(read2)
+    );
+
+    //Sign extender for immediates
+    wire [31:0] extended_immediate;
+    SignExtender SignE(
+        .raw_src(instruction[31:7]),
+        .imm_source(imm_source),
+        .immediate(extended_immediate)
+    );
+
+    wire [31:0] src_B;
+    
+    mux32 ALU_srcB(
+        .a(read2),
+        .b(extended_immediate),
+        //ALU source(from controldecode)
+        .sel(1'b1),
+        .out(src_B)
+    );
+
+    //Alu
+    wire [31:0] ALU_Out;
+    ALU ALU(
+
+        .a(read1),
+        .b(src_B),
+        .control(alu_ctrl),
+        .out(ALU_Out),
+
+        .zero(zero),
+        .alu_last_bit(alu_last)
+
+    );
+
+    //Data mem maybe
+    wire [31:0] read_data;
+    DataMemory Data_Memory(
+        .clk(clk),
+        .write_enable(mem_write),
+       //Not sure
+        .address(ALU_Out),
+        //WRite from 2nd reg
+        .write_data(read2),
+        
+        .read_data(read_data)
+
+    );
+
+    //Figure out 4way mux later for more instructions
+    /*
+    mux32_4way WriteBack(
+        .a(ALU_Out),
+        .b(read_data),
+        .c(pc + 4),
+        .d(),
+        .sel(write_back_source),
+        .out(write_data),
+    ); */
+        mux32 WriteBack(
+        .a(ALU_Out),
+        .b(read_data),
+        //.c(pc + 4),
+       // .d(),
+        .sel(write_back_source[0]),
+        .out(write_data)
+    );
+    
+
+
+
+
+endmodule

@@ -1,0 +1,115 @@
+`timescale 1ns/1ps
+
+module Control(
+    
+    //Why is it logic instead just input?
+    //Probably cause it changes sequentially once a clock is on
+    input  logic [6:0] op,
+    input  logic [2:0] funct3,
+    input  logic  [6:0] funct7,
+    
+    input  logic       alu_zero,
+    input  logic       alu_last_bit,
+
+    output logic [3:0] alu_control,
+    output logic [2:0] imm_source,
+   
+    output logic       mem_write,
+    output logic       reg_write,
+
+    output logic       alu_source,
+    output logic [1:0] write_back_source,
+   
+   //Branch
+    output logic       pc_source,
+    output logic [1:0] second_add_source
+ 
+);
+
+logic [1:0] alu_op_decode;
+logic branch;
+logic jump;
+
+import Map_pkg::*;
+
+always_comb begin
+        
+    //test
+    pc_source = 0;
+    alu_control = 0000;
+
+    //Default
+
+    //self explanatory
+    reg_write = 1'b0;
+    mem_write = 1'b0;
+
+    //00 = add
+    //01 = branch compare
+    //10 = Decode arithmatic
+    alu_op_decode = 2'b00;
+    //Intermediate
+    alu_source = 1'b0;
+    //Source
+    imm_source = 3'b000;
+
+    write_back_source = 2'b00;
+    second_add_source = 2'b00;
+
+    //Self explanatory
+    branch = 1'b0;
+    jump = 1'b0;
+
+    case(op)
+        OPCODE_R : begin
+            reg_write = 1;
+            mem_write = 0;
+            alu_op_decode = 2'b10;
+            alu_source = 0;
+
+        end
+        OPCODE_I_ALU : begin
+
+            imm_source = 3'b000;
+            alu_source = 1'b1;
+            mem_write = 0;
+
+            //Regwrite and valid
+
+            
+            alu_op_decode = 2'b10;
+
+            write_back_source = 0;
+            branch = 0;
+            jump = 0;
+            
+            
+        end
+        OPCODE_I_LOAD: begin
+            reg_write = 1;
+            mem_write = 0;
+            imm_source = 000;
+
+            alu_op_decode = 00;
+            alu_source = 1; //send mux to imm
+
+            write_back_source = 01; //Read mem back to reg
+
+            //No B/J
+            branch = 0;
+            jump = 0;
+
+        end
+        default: jump = 0;
+        endcase
+    end
+    
+
+
+//ALU Decoder
+
+
+
+//Branch decoder
+
+endmodule
