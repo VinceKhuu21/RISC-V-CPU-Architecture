@@ -1,4 +1,4 @@
-`timescale 1ns/1ps
+ `timescale 1ns/1ps
 
 module Cpu (
     input logic clk, rst
@@ -9,7 +9,7 @@ module Cpu (
     //PC
     //Decide next PC based off jump, default is +4
     //Needs a mux/some selector for +4/new address(loaded)
-    reg[31:0] pc;
+    logic [31:0] pc;
 
     logic [31:0] pc_next;
 
@@ -185,5 +185,5 @@ module Cpu (
 
 
 
-
+//Decode with func3 on alu maybe, func7 for specific instructions
 endmodule

@@ -34,12 +34,57 @@ package Map_pkg;
         //Unconditional Jump, Register relative
         OPCODE_JALR = 7'b1100111;
 
-   
+    /*
     typedef enum logic [1:0] {  
         ALU_OP_LOAD_STORE     = 2'b00,
         ALU_OP_BRANCHES       = 2'b01,
         ALU_OP_MATH           = 2'b10
     } alu_op;
+    */
+
+    localparam logic [3:0]
+        ALU_ADD = 4'b0000,
+        ALU_SUB = 4'b0001,
+        ALU_AND = 4'b0010,
+        ALU_OR = 4'b0011,
+        ALU_SLL = 4'b0100,
+        ALU_SLT = 4'b0101,
+        ALU_SRL = 4'b0110,
+        ALU_SLTU = 4'b0111,
+        ALU_XOR = 4'b1000,
+        ALU_SRA = 4'b1001;
+    
+    localparam logic [3:0]
+        F3_ADD = 3'b000,
+        //Use F7 for subs
+        F3_SLL = 3'b001,
+        F3_SLT = 3'b010,
+        F3_SLTU = 3'b011,
+        F3_XOR = 3'b100,
+        F3_SRL = 3'b101,
+        F3_OR = 3'b110,
+        F3_AND = 3'b111;
+
+    localparam logic [1:0]
+        ALU_OP_LS = 2'b00,
+        ALU_OP_BRANCH = 2'b01,
+        ALU_OP_MATH = 2'b10;
+    
+    localparam logic [1:0]
+        F7_ADD = 7'b0000000,
+        //F7_SUB = 7'b0100000,
+        //F7_SRA = 7'b0100000,
+        F7_SRL = 7'b0000000;
+    
+    //Branches F3
+    localparam logic [2:0]
+        F3_BEQ  = 3'b000,
+        F3_BNE  = 3'b001,
+        F3_BLT  = 3'b100,
+        F3_BGE  = 3'b101,
+        F3_BLTU  = 3'b110,
+        F3_BGEU  = 3'b111;
+
 
 
 endpackage

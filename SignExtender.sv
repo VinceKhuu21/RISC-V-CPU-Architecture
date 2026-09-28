@@ -16,6 +16,7 @@ module SignExtender(
     always_comb begin
         
         //Select where the I bits are found
+        //Decoder pretty much
         case(imm_source)
             //I type
             3'b000 : immediate = {{20{raw_src[24]}}, raw_src[24:13]};

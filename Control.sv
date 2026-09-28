@@ -36,7 +36,7 @@ always_comb begin
         
     //test
     pc_source = 0;
-    alu_control = 0000;
+    
 
     //Default
 
@@ -66,6 +66,12 @@ always_comb begin
             mem_write = 0;
             alu_op_decode = 2'b10;
             alu_source = 0;
+
+
+            write_back_source = 2'b00;
+            //No B/J
+            branch = 0;
+            jump = 0;
 
         end
         OPCODE_I_ALU : begin
@@ -100,6 +106,21 @@ always_comb begin
             jump = 0;
 
         end
+        OPCODE_S: begin
+            reg_write = 0;
+            mem_write = 1;
+            
+            imm_source = 3'b001;
+
+            alu_op_decode = 00;
+            alu_source = 1;
+
+            //No B/J
+            branch = 0;
+            jump = 0;
+            
+        end
+
         default: jump = 0;
         endcase
     end
@@ -107,9 +128,64 @@ always_comb begin
 
 
 //ALU Decoder
+    always_comb begin
+        //Differentiate between arithmatic, L/S, Branching
+        case (alu_op_decode)
+            default: alu_control = ALU_ADD;
+            ALU_OP_LS: begin
+               alu_control = ALU_ADD; 
+            end
+            ALU_OP_BRANCH: begin
+                case(funct3)
+                    //Sub to check if 0 or not(equal), ALU control for 0
+                    F3_BEQ, F3_BNE: alu_control = ALU_SUB;
+                    //Less/greater than signed
+                    F3_BLT, F3_BGE: alu_control = ALU_SLT;
+                    //Less/greater than unsigned
+                    F3_BLTU, F3_BGEU: alu_control = ALU_SLTU;
+                endcase
 
 
+            end
+            ALU_OP_MATH:begin
+                
+                case(funct3)
+                    default: alu_control = ALU_ADD;
+                    //F7 picks between ADD/SUB
+                    F3_ADD : begin
+                        if(funct7 == F7_ADD) begin
+                            alu_control = ALU_ADD;
+                        end else begin
+                            alu_control = ALU_SUB;
+                        end
+                    end
+                    F3_AND: alu_control = ALU_AND;
+                    F3_SLL: alu_control = ALU_SLL;
+                    F3_SLT: alu_control = ALU_SLT;
+                    F3_SLTU: alu_control = ALU_SLTU;
+                    F3_XOR: alu_control = ALU_XOR;
+                    //F7 Picks between SRL/SRA
+                    F3_SRL: begin
+                        if(funct7 == F7_SRL) begin
+                            alu_control = ALU_SRL;
+                        end else begin
+                            alu_control = ALU_SRA;
+                        end
+                    end
+                    F3_OR:  alu_control = ALU_OR;
+                    
+                endcase
+            end
 
-//Branch decoder
+            
+            
+            
+        endcase
+
+
+    end
+
+
+//PC decoder soon
 
 endmodule

@@ -17,7 +17,13 @@ module InstructionMemory(
         //memory[0] = 32'b00000000010100000000000010010011;
         
         //lw x6, -4(x9)
-        memory[0] = 32'b11111111110001001010001100000011;
+        //memory[0] = 32'b11111111110001001010001100000011;
+        
+        //sw rs2, offset(rs1)
+        //sw x6, 8(x9)
+        //Type S, 
+        //Imm = 0000000, rs2 = 00110, rs1 = 01001, f3 = 010, imm2 = 01000, op = 0100011 
+        memory[0] = 32'b0000000011001001010010000100011;
 
     end
     //Memory is byte addressable

@@ -1,2 +1,28 @@
 # RISC-V-CPU-Architecture
 Risc V CPU/Processor
+
+RISC-V Architecture (Single Cycled) study, will verify soon, supports
+
+-In SystemVerilog with Icarus and GTKwave in VScode
+
+
+Based off - Digital Design and Computer Architecture, RISC-V Edition, Book by David Harris and Sarah Harris
+    -Video Lectures: https://www.youtube.com/playlist?list=PLihpcYZvHnUsBJMHoQdI4Lbn2AMYBMOy_
+Holy core's RISC V Cpu course
+    https://github.com/0BAB1/HOLY_CORE_COURSE
+Green sheet/truth table for instructions
+    https://www.cs.sfu.ca/~ashriram/Courses/CS295/assets/notebooks/RISCV/RISCV_GREEN_CARD.pdf
+    https://github.com/0BAB1/HOLY_CORE_COURSE/blob/master/user_docs/docs/images/RV32_base_types.png
+
+Quick Note:
+The map pkg, decoders, and control resembles holy core's since I built it off of holy core's truthtable sheet https://github.com/0BAB1/HOLY_CORE_COURSE/blob/master/user_docs/docs/images/RV32_base_types.png
+and used same method of switch statements with named variables that represent various instructions
+
+Rest of the CPU shouldn't look as close to holy since I made these through looking at single cycle diagrams and lecture vids
+
+TODO:
+Writeback
+PC source & branch
+Finish OP decoder
+
+Pretty much it?
