@@ -62,6 +62,8 @@ module Cpu (
     wire [2:0] imm_source;
     wire [3:0] alu_ctrl;
     wire alu_source;
+    logic [3:0] byte_enable;
+    logic load_unsigned;
 
     Control Control(
         .op(instruction[6:0]),
@@ -85,6 +87,7 @@ module Cpu (
 
         .reg_write(reg_write),
         .mem_write(mem_write)
+  
     );
 
     //Reg file
@@ -118,6 +121,15 @@ module Cpu (
         .read1(read1),
         .read2(read2)
     );
+      wire [31:0] ALU_Out;
+    load_store_decoder LS_Decoder (
+        .alu_result_address(ALU_Out),
+        .f3(instruction[14:12]),
+        .reg_read(read2),
+        .is_store(mem_write),
+        .byte_enable(byte_enable),
+        .load_unsigned(load_unsigned)
+    );
 
     //Sign extender for immediates
     wire [31:0] extended_immediate;
@@ -138,7 +150,7 @@ module Cpu (
     );
 
     //Alu
-    wire [31:0] ALU_Out;
+  
     ALU ALU(
 
         .a(read1),
@@ -155,13 +167,16 @@ module Cpu (
     wire [31:0] read_data;
     DataMemory Data_Memory(
         .clk(clk),
+         .rst_n(~rst),
         .write_enable(mem_write),
        //Not sure
         .address(ALU_Out),
         //WRite from 2nd reg
         .write_data(read2),
         
-        .read_data(read_data)
+        .read_data(read_data),
+        .byte_enable(byte_enable),
+        .load_unsigned(load_unsigned)
 
     );
 
@@ -173,6 +188,7 @@ module Cpu (
             2'b00: write_data = ALU_Out;
             2'b01: write_data = read_data;
             2'b10: write_data = pcAdd + 32'd4;
+            2'b11: write_data = extended_immediate/(pcAdd + extended_immediate);
             default: write_data = 32'd0;
         endcase
     end

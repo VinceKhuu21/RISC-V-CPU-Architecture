@@ -71,7 +71,7 @@ package Map_pkg;
         ALU_OP_MATH = 2'b10;
     
     localparam logic [6:0]
-        F7_ADD = 7'b0000000,
+        //F7_ADD = 7'b0000000,
         F7_SUB = 7'b0100000,
         //F7_SRA = 7'b0100000,
         F7_SRL = 7'b0000000;
@@ -84,7 +84,17 @@ package Map_pkg;
         F3_BGE  = 3'b101,
         F3_BLTU  = 3'b110,
         F3_BGEU  = 3'b111;
+  
+    localparam logic [2:0]
+        F3_LB = 3'b000,
+        F3_LH = 3'b001,
+        F3_LW = 3'b010,
+        F3_LBU = 3'b100,
+        F3_LHU = 3'b101;
 
-
+    localparam logic[2:0]
+        F3_SB = 3'b000,
+        F3_SH = 3'b001,
+        F3_SW = 3'b010;
 
 endpackage

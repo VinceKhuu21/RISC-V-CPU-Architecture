@@ -8,6 +8,7 @@ RISC-V Architecture (Single Cycled) study, will verify soon, supports
 
 Based off - Digital Design and Computer Architecture, RISC-V Edition, Book by David Harris and Sarah Harris
     -Video Lectures: https://www.youtube.com/playlist?list=PLihpcYZvHnUsBJMHoQdI4Lbn2AMYBMOy_
+    https://www.youtube.com/playlist?list=PLLiBa0fPYZ26icHJgycB1T5QLUMqYP9To
 Holy core's RISC V Cpu course
     https://github.com/0BAB1/HOLY_CORE_COURSE
 Green sheet/truth table for instructions
@@ -23,7 +24,9 @@ Rest of the CPU shouldn't look as close to holy since I made these through looki
 TODO:
 Writeback - Done, undide the hardcode for alu source as well
 ALU decoder, done
-
+L/S decoder done
+L instruction working
+S instructions working
 PC source & branch
 
 Finish OP decoder

@@ -29,6 +29,7 @@ module Control(
 logic [1:0] alu_op_decode;
 logic branch;
 logic jump;
+logic is_store;
 
 import Map_pkg::*;
 
@@ -101,7 +102,7 @@ always_comb begin
             alu_source = 1; //send mux to imm
 
             write_back_source = 01; //Read mem back to reg
-
+            is_store = 0;
             //No B/J
             branch = 0;
             jump = 0;
@@ -113,12 +114,34 @@ always_comb begin
             
             imm_source = 3'b001;
 
+            //write back dont matter for S
+            is_store = 1;
             alu_op_decode = 00;
             alu_source = 1;
 
             //No B/J
             branch = 0;
             jump = 0;
+            
+        end
+
+        OPCODE_B: begin
+            
+        end
+
+        OPCODE_U_LUI:begin
+            
+        end
+
+        OPCODE_U_AUIPC:begin
+            
+        end
+
+        OPCODE_JAL:begin
+            
+        end
+
+        OPCODE_JALR:begin
             
         end
 
@@ -184,17 +207,105 @@ always_comb begin
         endcase
 
     end
-
+endmodule
 //Load decoder soon
 
 module load_store_decoder (
     input logic [31:0] alu_result_address,
     input logic [2:0] f3,
     input logic [31:0] reg_read,
+    input logic is_store,
     output logic [3:0] byte_enable,
-    output logic [31:0] data
+    //output logic [31:0] data,
+    output logic load_unsigned
 );
 
-assign byte_enable = 4'b1111;
+always @(*) begin
+    import Map_pkg::*;
+    load_unsigned = 0;
+    case(is_store)
+        0:
+
+            case(f3)
+                F3_LB: begin
+                    byte_enable = byte_mask(alu_result_address[1:0]);
+                end
+
+                F3_LH: begin
+                    case(alu_result_address[1:0])
+                        //Handle misasligned 01s
+                        2'b00: byte_enable = 4'b0011;
+                        
+                        2'b10:byte_enable = 4'b1100;
+                        default: byte_enable = 4'b0000;
+                    endcase
+                end
+
+                F3_LW: begin
+                    byte_enable = (alu_result_address[1:0] == 2'b00)
+                  ? 4'b1111
+                  : 4'b0000;
+                end
+
+                F3_LBU: begin
+                    byte_enable = byte_mask(alu_result_address[1:0]);
+                    load_unsigned = 1;
+                end
+
+                F3_LHU: begin
+                    case(alu_result_address[1:0])
+                        //Handle misasligned 01s
+                        2'b00: byte_enable = 4'b0011;
+                        
+                        2'b10:byte_enable = 4'b1100;
+                        default: byte_enable = 4'b0000;
+                    endcase
+                    load_unsigned = 1;
+                end
+                
+                default:byte_enable = 4'b0000;
+            endcase
+        1:
+            case(f3)
+                F3_SB: begin
+                    byte_enable = byte_mask(alu_result_address[1:0]);
+                end
+                F3_SH: begin
+                     case(alu_result_address[1:0])
+                        //Handle misasligned 01s
+                        2'b00: byte_enable = 4'b0011;
+                        
+                        2'b10:byte_enable = 4'b1100;
+                        default: byte_enable = 4'b0000;
+                    endcase                   
+                end
+                F3_SW: begin
+                    byte_enable = (alu_result_address[1:0] == 2'b00)
+                    ? 4'b1111
+                     : 4'b0000;
+                end
+                default:byte_enable = 4'b0000;
+            endcase
+            default: begin
+                byte_enable = 4'b0000;
+                load_unsigned = 1'b0;
+            end 
+    endcase
+
+end
+
+
+function automatic logic [3:0] byte_mask(
+    input logic [1:0] offset
+);
+    case (offset)
+        2'b00: byte_mask = 4'b0001;
+        2'b01: byte_mask = 4'b0010;
+        2'b10: byte_mask = 4'b0100;
+        2'b11: byte_mask = 4'b1000;
+        default: byte_mask = 4'b0000;
+    endcase
+endfunction
 
 endmodule
+

@@ -1,0 +1,250 @@
+$date
+	Thu Nov 19 16:03:57 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module ADDI_tb $end
+$var reg 1 ! clk $end
+$var reg 1 " rst $end
+$scope module dut $end
+$var wire 1 # alu_last $end
+$var wire 1 ! clk $end
+$var wire 32 $ pc_second_add [31:0] $end
+$var wire 1 " rst $end
+$var wire 1 % zero $end
+$var wire 2 & write_back_source [1:0] $end
+$var wire 32 ' src_B [31:0] $end
+$var wire 2 ( second_add_source [1:0] $end
+$var wire 1 ) reg_write $end
+$var wire 5 * reg2 [4:0] $end
+$var wire 5 + reg1 [4:0] $end
+$var wire 32 , read_data [31:0] $end
+$var wire 32 - read2 [31:0] $end
+$var wire 32 . read1 [31:0] $end
+$var wire 1 / pc_source $end
+$var wire 32 0 pcAdd [31:0] $end
+$var wire 1 1 mem_write $end
+$var wire 32 2 instruction [31:0] $end
+$var wire 3 3 imm_source [2:0] $end
+$var wire 32 4 extended_immediate [31:0] $end
+$var wire 5 5 dest_reg [4:0] $end
+$var wire 1 6 alu_source $end
+$var wire 4 7 alu_ctrl [3:0] $end
+$var wire 32 8 ALU_Out [31:0] $end
+$var reg 32 9 pc_next [31:0] $end
+$var reg 32 : write_data [31:0] $end
+$scope module ALU $end
+$var wire 1 # alu_last_bit $end
+$var wire 1 % zero $end
+$var wire 5 ; shiftAmount [4:0] $end
+$var wire 4 < control [3:0] $end
+$var wire 32 = b [31:0] $end
+$var wire 32 > a [31:0] $end
+$var reg 32 ? out [31:0] $end
+$upscope $end
+$scope module ALU_srcB $end
+$var wire 1 6 sel $end
+$var wire 32 @ out [31:0] $end
+$var wire 32 A b [31:0] $end
+$var wire 32 B a [31:0] $end
+$upscope $end
+$scope module Control $end
+$var wire 1 # alu_last_bit $end
+$var wire 1 % alu_zero $end
+$var wire 3 C funct3 [2:0] $end
+$var wire 7 D funct7 [6:0] $end
+$var wire 7 E op [6:0] $end
+$var reg 4 F alu_control [3:0] $end
+$var reg 2 G alu_op_decode [1:0] $end
+$var reg 1 6 alu_source $end
+$var reg 1 H branch $end
+$var reg 3 I imm_source [2:0] $end
+$var reg 1 J jump $end
+$var reg 1 1 mem_write $end
+$var reg 1 / pc_source $end
+$var reg 1 ) reg_write $end
+$var reg 2 K second_add_source [1:0] $end
+$var reg 2 L write_back_source [1:0] $end
+$upscope $end
+$scope module Data_Memory $end
+$var wire 32 M address [31:0] $end
+$var wire 1 ! clk $end
+$var wire 32 N read_data [31:0] $end
+$var wire 1 1 write_enable $end
+$var wire 32 O write_data [31:0] $end
+$upscope $end
+$scope module InstMem $end
+$var wire 32 P instruction [31:0] $end
+$var wire 32 Q address [31:0] $end
+$scope begin $ivl_for_loop1 $end
+$var integer 32 R i [31:0] $end
+$upscope $end
+$upscope $end
+$scope module PC $end
+$var wire 1 ! clk $end
+$var wire 32 S next_pc [31:0] $end
+$var wire 1 " reset $end
+$var reg 32 T pc [31:0] $end
+$upscope $end
+$scope module Registers $end
+$var wire 5 U add1 [4:0] $end
+$var wire 5 V add2 [4:0] $end
+$var wire 5 W add3 [4:0] $end
+$var wire 1 ! clk $end
+$var wire 1 ) enable $end
+$var wire 1 " rst $end
+$var wire 32 X writeData [31:0] $end
+$var wire 32 Y read2 [31:0] $end
+$var wire 32 Z read1 [31:0] $end
+$scope begin $ivl_for_loop0 $end
+$var integer 32 [ i [31:0] $end
+$upscope $end
+$upscope $end
+$scope module SignE $end
+$var wire 3 \ imm_source [2:0] $end
+$var wire 25 ] raw_src [24:0] $end
+$var reg 32 ^ immediate [31:0] $end
+$upscope $end
+$scope begin PC_select $end
+$upscope $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+#0
+$dumpvars
+bx ^
+bx ]
+b0 \
+b0 [
+bx Z
+bx Y
+bx X
+bx W
+bx V
+bx U
+bx T
+bx S
+b1000000 R
+bx Q
+bx P
+bx O
+bx N
+bx M
+b0 L
+b0 K
+0J
+b0 I
+0H
+b0 G
+b0 F
+bx E
+bx D
+bx C
+bx B
+bx A
+bx @
+bx ?
+bx >
+bx =
+b0 <
+bx ;
+bx :
+bx 9
+bx 8
+b0 7
+06
+bx 5
+bx 4
+b0 3
+bx 2
+01
+bx 0
+0/
+bx .
+bx -
+bx ,
+bx +
+bx *
+0)
+b0 (
+bx '
+b0 &
+z%
+bz $
+z#
+1"
+0!
+$end
+#5000
+b0 :
+b0 X
+b0 ;
+b0 8
+b0 ?
+b0 M
+b0 '
+b0 =
+b0 @
+b1 4
+b1 A
+b1 ^
+b0 -
+b0 B
+b0 O
+b0 Y
+b0 .
+b0 >
+b0 Z
+b10 G
+1)
+b10001000000011 ]
+b11 5
+b11 W
+b1 *
+b1 V
+b10 +
+b10 U
+b0 D
+b0 C
+b110011 E
+b100010000000110110011 2
+b100010000000110110011 P
+b100 9
+b100 S
+b0 0
+b0 Q
+b0 T
+b100000 [
+1!
+#10000
+0!
+#15000
+b100000 [
+1!
+#20000
+0"
+0!
+#25000
+b10000000001 4
+b10000000001 A
+b10000000001 ^
+b1 7
+b1 <
+b1 F
+b100000000010001000000011 ]
+b100000 D
+b1000000000100010000000110110011 2
+b1000000000100010000000110110011 P
+b10 G
+1)
+b1000 9
+b1000 S
+b100 0
+b100 Q
+b100 T
+1!
+#26000

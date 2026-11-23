@@ -85,7 +85,7 @@ module InstructionMemory(
         // srai x3, x2, 2
         memory[8] = 32'b0100000_00010_00010_101_00011_0010011;
         */
-       
+       /*
         //lb rd = x3, rs1 = x2, i = 100
         memory[0] = 32'b000001100100_00010_000_00011_0000011;
 
@@ -100,7 +100,15 @@ module InstructionMemory(
 
         // lhu x3, 100(x2): load 16 bits, zero-extend
         memory[4] = 32'b000001100100_00010_101_00011_0000011;
+        */
+        // sb x3, 101(x2)
+        memory[0] = 32'b0000011_00011_00010_000_00101_0100011;
 
+        // sh x3, 102(x2)
+        memory[1] = 32'b0000011_00011_00010_001_00110_0100011;
+
+        // sw x3, 100(x2)
+        memory[2] = 32'b0000011_00011_00010_010_00100_0100011;
         
     end
     //Memory is byte addressable
@@ -119,18 +127,69 @@ module DataMemory (
     input  logic        write_enable,
     input  logic [31:0] address,
     input  logic [31:0] write_data,
-    input logic byte_enable,
+    input logic [3:0] byte_enable,
+    input logic load_unsigned,
    
     output logic [31:0] read_data
 );
 
+
+
     logic [31:0] memory [0:127];
-    initial begin
-        memory[2] = 32'd4;
-    end
+
 
     //Read byte addressable address in the array
-    assign read_data = memory[address >> 2];
+logic [31:0] word_data;
+assign word_data = memory[address >> 2];
+//assign read_data = word_data;
+
+always @(*) begin
+    read_data = 32'b0;
+    //LW
+    case (byte_enable)
+        4'b0001: begin
+            read_data = load_unsigned
+                ? {24'b0, word_data[7:0]}
+                : {{24{word_data[7]}}, word_data[7:0]};
+        end
+
+        4'b0010: begin
+            read_data = load_unsigned
+                ? {24'b0, word_data[15:8]}
+                : {{24{word_data[15]}}, word_data[15:8]};
+        end
+
+        4'b0100: begin
+            read_data = load_unsigned
+                ? {24'b0, word_data[23:16]}
+                : {{24{word_data[23]}}, word_data[23:16]};
+        end
+
+        4'b1000: begin
+            read_data = load_unsigned
+                ? {24'b0, word_data[31:24]}
+                : {{24{word_data[31]}}, word_data[31:24]};
+        end
+
+        4'b0011: begin
+            read_data = load_unsigned
+                ? {16'b0, word_data[15:0]}
+                : {{16{word_data[15]}}, word_data[15:0]};
+        end
+
+        4'b1100: begin
+            read_data = load_unsigned
+                ? {16'b0, word_data[31:16]}
+                : {{16{word_data[31]}}, word_data[31:16]};
+        end
+
+        4'b1111: begin
+            read_data = word_data;
+        end
+
+        default: read_data = 32'b0;
+    endcase
+end
 
     //Clock it so on next clock rise edge it will put in the new data into the memory address
     always @(posedge clk) begin
@@ -139,8 +198,27 @@ module DataMemory (
                  memory[i] <= 32'b0;
             end 
         end else if (write_enable) begin
-            memory[address >> 2] <= write_data;
+            case (byte_enable)
+                // SB: write the low byte into the selected position
+                4'b0001: memory[address >> 2][7:0]   <= write_data[7:0];
+                4'b0010: memory[address >> 2][15:8]  <= write_data[7:0];
+                4'b0100: memory[address >> 2][23:16] <= write_data[7:0];
+                4'b1000: memory[address >> 2][31:24] <= write_data[7:0];
+
+                // SH: write the low halfword
+                4'b0011: memory[address >> 2][15:0]  <= write_data[15:0];
+                4'b1100: memory[address >> 2][31:16] <= write_data[15:0];
+
+                // SW: write the entire word
+                4'b1111: memory[address >> 2] <= write_data;
+
+                default: begin
+                    // No write
+                end
+            endcase
+
         end
     end
+    
 
 endmodule
