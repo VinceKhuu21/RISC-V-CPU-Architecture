@@ -31,10 +31,10 @@ module Cpu (
         .sel(pc_source),
         .out(pc_next)
     ); */
-
+    wire [31:0] pcAdd;
     always_comb begin : PC_select
         case (pc_source)
-            0: pc_next = pc + 4;
+            0: pc_next = pcAdd + 4;
             1: pc_next = pc_second_add;
             default: pc_next = 0;
         endcase
@@ -43,7 +43,7 @@ module Cpu (
     //2nd add decoder
 
 
-    wire [31:0] pcAdd;
+    
     //PC
     program_counter PC(
         .clk(clk),
@@ -61,6 +61,7 @@ module Cpu (
     wire zero, alu_last;
     wire [2:0] imm_source;
     wire [3:0] alu_ctrl;
+    wire alu_source;
 
     Control Control(
         .op(instruction[6:0]),
@@ -77,6 +78,7 @@ module Cpu (
 
         //Alu operation
         .alu_control(alu_ctrl),
+        .alu_source(alu_source),
         //not sure where imm source is driven yet
         .imm_source(imm_source),
         .write_back_source(write_back_source),
@@ -131,7 +133,7 @@ module Cpu (
         .a(read2),
         .b(extended_immediate),
         //ALU source(from controldecode)
-        .sel(1'b1),
+        .sel(alu_source),
         .out(src_B)
     );
 
@@ -164,23 +166,25 @@ module Cpu (
     );
 
     //Figure out 4way mux later for more instructions
-    /*
-    mux32_4way WriteBack(
-        .a(ALU_Out),
-        .b(read_data),
-        .c(pc + 4),
-        .d(),
-        .sel(write_back_source),
-        .out(write_data),
-    ); */
+    
+        
+    always_comb begin
+        case(write_back_source)
+            2'b00: write_data = ALU_Out;
+            2'b01: write_data = read_data;
+            2'b10: write_data = pcAdd + 32'd4;
+            default: write_data = 32'd0;
+        endcase
+    end
+        /*
         mux32 WriteBack(
         .a(ALU_Out),
         .b(read_data),
         //.c(pc + 4),
        // .d(),
         .sel(write_back_source[0]),
-        .out(write_data)
-    );
+        .out(write_data) */
+    
     
 
 

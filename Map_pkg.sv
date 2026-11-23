@@ -70,9 +70,9 @@ package Map_pkg;
         ALU_OP_BRANCH = 2'b01,
         ALU_OP_MATH = 2'b10;
     
-    localparam logic [1:0]
+    localparam logic [6:0]
         F7_ADD = 7'b0000000,
-        //F7_SUB = 7'b0100000,
+        F7_SUB = 7'b0100000,
         //F7_SRA = 7'b0100000,
         F7_SRL = 7'b0000000;
     

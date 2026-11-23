@@ -81,11 +81,12 @@ always_comb begin
             mem_write = 0;
 
             //Regwrite and valid
-
+            reg_write = 1;
+            mem_write = 0;
             
             alu_op_decode = 2'b10;
 
-            write_back_source = 0;
+            write_back_source = 00;
             branch = 0;
             jump = 0;
             
@@ -153,10 +154,10 @@ always_comb begin
                     default: alu_control = ALU_ADD;
                     //F7 picks between ADD/SUB
                     F3_ADD : begin
-                        if(funct7 == F7_ADD) begin
-                            alu_control = ALU_ADD;
-                        end else begin
+                        if((funct7 == F7_SUB) && (op == OPCODE_R)) begin
                             alu_control = ALU_SUB;
+                        end else begin
+                            alu_control = ALU_ADD;
                         end
                     end
                     F3_AND: alu_control = ALU_AND;
@@ -182,10 +183,18 @@ always_comb begin
             
         endcase
 
-
     end
 
+//Load decoder soon
 
-//PC decoder soon
+module load_store_decoder (
+    input logic [31:0] alu_result_address,
+    input logic [2:0] f3,
+    input logic [31:0] reg_read,
+    output logic [3:0] byte_enable,
+    output logic [31:0] data
+);
+
+assign byte_enable = 4'b1111;
 
 endmodule

@@ -1,10 +1,10 @@
 # RISC-V-CPU-Architecture
+
 Risc V CPU/Processor
 
 RISC-V Architecture (Single Cycled) study, will verify soon, supports
 
 -In SystemVerilog with Icarus and GTKwave in VScode
-
 
 Based off - Digital Design and Computer Architecture, RISC-V Edition, Book by David Harris and Sarah Harris
     -Video Lectures: https://www.youtube.com/playlist?list=PLihpcYZvHnUsBJMHoQdI4Lbn2AMYBMOy_
@@ -21,8 +21,13 @@ and used same method of switch statements with named variables that represent va
 Rest of the CPU shouldn't look as close to holy since I made these through looking at single cycle diagrams and lecture vids
 
 TODO:
-Writeback
+Writeback - Done, undide the hardcode for alu source as well
+ALU decoder, done
+
 PC source & branch
+
 Finish OP decoder
 
 Pretty much it?
+
+General flow: PC

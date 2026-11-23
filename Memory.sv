@@ -23,8 +23,85 @@ module InstructionMemory(
         //sw x6, 8(x9)
         //Type S, 
         //Imm = 0000000, rs2 = 00110, rs1 = 01001, f3 = 010, imm2 = 01000, op = 0100011 
-        memory[0] = 32'b0000000011001001010010000100011;
+        //memory[0] = 32'b0000000011001001010010000100011;
+        
+        //addi x9, x0, 100
+        //imm = 000001100100, rs1 = 00000, f3 = 000, rd = 01001, op = 0010011
+        /*
+        //rs1 = x1, rs2 = x2, rd = x3
+        //Rtype testing
+        //Add
+        memory[0] = 32'b0000000_00001_00010_000_00011_0110011;
+        //Sub
+        memory[1] = 32'b0100000_00001_00010_000_00011_0110011;
+        //Xor
+        memory[2] = 32'b0000000_00001_00010_100_00011_0110011;
+        //and
+        memory[3] = 32'b0000000_00001_00010_111_00011_0110011;
+        //sll
+        memory[4] = 32'b0000000_00001_00010_001_00011_0110011;
+        //srl
+        memory[5] = 32'b0000000_00001_00010_101_00011_0110011;
+        //sra
+        memory[6] = 32'b0100000_00001_00010_101_00011_0110011;
+        //slt
+        memory[7] = 32'b0000000_00001_00010_010_00011_0110011;
+        //sltu
+        memory[8] = 32'b0000000_00001_00010_011_00011_0110011;
+        // or x1, x2, x3
+        memory[9] = 32'b0000000_00001_00010_110_00011_0110011;
+        */
+        /*
+        //I_ALU Type testing
+        // I-type: imm[11:0] | rs1 | funct3 | rd | opcode
 
+        // addi x3, x2, 2
+        memory[0] = 32'b000000000010_00010_000_00011_0010011;
+
+        // andi x3, x2, 2
+        memory[1] = 32'b000000000010_00010_111_00011_0010011;
+
+        // ori x3, x2, 2
+        memory[2] = 32'b000000000010_00010_110_00011_0010011;
+
+        // xori x3, x2, 2
+        memory[3] = 32'b000000000010_00010_100_00011_0010011;
+
+        // slti x3, x2, 2
+        memory[4] = 32'b000000000010_00010_010_00011_0010011;
+
+        // sltiu x3, x2, 2
+        memory[5] = 32'b000000000010_00010_011_00011_0010011;
+
+
+        // Shifts: funct7 | shamt | rs1 | funct3 | rd | opcode
+
+        // slli x3, x2, 2
+        memory[6] = 32'b0000000_00010_00010_001_00011_0010011;
+
+        // srli x3, x2, 2
+        memory[7] = 32'b0000000_00010_00010_101_00011_0010011;
+
+        // srai x3, x2, 2
+        memory[8] = 32'b0100000_00010_00010_101_00011_0010011;
+        */
+       
+        //lb rd = x3, rs1 = x2, i = 100
+        memory[0] = 32'b000001100100_00010_000_00011_0000011;
+
+        // lh x3, 100(x2): load 16 bits, sign-extend
+        memory[1] = 32'b000001100100_00010_001_00011_0000011;
+
+        // lw x3, 100(x2): load 32 bits
+        memory[2] = 32'b000001100100_00010_010_00011_0000011;
+
+        // lbu x3, 100(x2): load 8 bits, zero-extend
+        memory[3] = 32'b000001100100_00010_100_00011_0000011;
+
+        // lhu x3, 100(x2): load 16 bits, zero-extend
+        memory[4] = 32'b000001100100_00010_101_00011_0000011;
+
+        
     end
     //Memory is byte addressable
     //Each array holds 4 bytes so you need to divide byte addressable address by 4 to 
@@ -34,19 +111,20 @@ module InstructionMemory(
 
 endmodule
 
-//Same thing as above but if it was clocked
 
 module DataMemory (
-    input  logic        clk,
+    input  logic        clk, 
+        input  logic     rst_n,
    
     input  logic        write_enable,
     input  logic [31:0] address,
     input  logic [31:0] write_data,
+    input logic byte_enable,
    
     output logic [31:0] read_data
 );
 
-    logic [31:0] memory [0:63];
+    logic [31:0] memory [0:127];
     initial begin
         memory[2] = 32'd4;
     end
@@ -56,8 +134,13 @@ module DataMemory (
 
     //Clock it so on next clock rise edge it will put in the new data into the memory address
     always @(posedge clk) begin
-        if (write_enable)
+        if (rst_n == 1'b0) begin
+            for (int i = 0; i < 127; i++) begin
+                 memory[i] <= 32'b0;
+            end 
+        end else if (write_enable) begin
             memory[address >> 2] <= write_data;
+        end
     end
 
 endmodule
