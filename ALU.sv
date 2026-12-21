@@ -15,7 +15,7 @@ module ALU(
     output zero,
     output alu_last_bit
 );
-    wire [31:0] arithRes, signRes;
+    //wire [31:0] arithRes, signRes;
     import Map_pkg::*;
 
     //Dictates how mcuh src 1 shifts, 4:0 since 32 places
@@ -42,16 +42,11 @@ module ALU(
         //SRL
         ALU_SRL: out = a >> shiftAmount;
         //SRA
-        ALU_SRA: out = $signed(a) >>> shiftAmount;
+        ALU_SRA: out = $unsigned($signed(a) >>> shiftAmount);
         default: out = 32'd0;
         endcase
     end
-    /*
-    mux32_4way mux4(a+b, a-b, a&b, a|b, control[1:0], arithRes);
-    assign signRes = ($signed(a) < $signed(b)) ? 32'd1 : 32'd0;
-    mux32 muxZ(arithRes, signRes, control[2], out);
     assign zero = (out == 32'd0);
     assign alu_last_bit = out[0];
-    */
     
 endmodule

@@ -5,15 +5,16 @@ module Cpu (
   
 
 );
-    wire[31:0 ]instruction;
+    logic[31:0]instruction;
     //PC
     //Decide next PC based off jump, default is +4
     //Needs a mux/some selector for +4/new address(loaded)
-    logic [31:0] pc;
 
     logic [31:0] pc_next;
 
-    wire [31:0] pc_second_add;
+    logic [31:0] pc_second_add;
+
+    wire [31:0] extended_immediate;
 
     //Control
     wire reg_write;
@@ -31,7 +32,7 @@ module Cpu (
         .sel(pc_source),
         .out(pc_next)
     ); */
-    wire [31:0] pcAdd;
+    logic [31:0] pcAdd;
     always_comb begin : PC_select
         case (pc_source)
             0: pc_next = pcAdd + 4;
@@ -43,7 +44,6 @@ module Cpu (
     //2nd add decoder
 
 
-    
     //PC
     program_counter PC(
         .clk(clk),
@@ -87,7 +87,7 @@ module Cpu (
 
         .reg_write(reg_write),
         .mem_write(mem_write)
-  
+
     );
 
     //Reg file
@@ -104,7 +104,7 @@ module Cpu (
     wire [31:0] read2;
     
     logic [31:0] write_data;
-    logic w_valid;
+    //logic w_valid;
 
     Registers Registers(
 
@@ -132,7 +132,7 @@ module Cpu (
     );
 
     //Sign extender for immediates
-    wire [31:0] extended_immediate;
+
     SignExtender SignE(
         .raw_src(instruction[31:7]),
         .imm_source(imm_source),
@@ -149,8 +149,18 @@ module Cpu (
         .out(src_B)
     );
 
-    //Alu
-  
+    always_comb begin : second_add_select
+        case (second_add_source)
+            2'b00 : pc_second_add = pcAdd + extended_immediate;
+            2'b01 : pc_second_add = extended_immediate;
+            //JALR
+            2'b10 : pc_second_add = (read1 + extended_immediate) & 32'hFFFFFFFE;
+            default : pc_second_add = 32'd0;
+        endcase
+    end
+
+    
+
     ALU ALU(
 
         .a(read1),
@@ -164,7 +174,7 @@ module Cpu (
     );
 
     //Data mem maybe
-    wire [31:0] read_data;
+    logic [31:0] read_data;
     DataMemory Data_Memory(
         .clk(clk),
          .rst_n(~rst),
@@ -188,22 +198,8 @@ module Cpu (
             2'b00: write_data = ALU_Out;
             2'b01: write_data = read_data;
             2'b10: write_data = pcAdd + 32'd4;
-            2'b11: write_data = extended_immediate/(pcAdd + extended_immediate);
+            2'b11: write_data = pc_second_add;
             default: write_data = 32'd0;
         endcase
     end
-        /*
-        mux32 WriteBack(
-        .a(ALU_Out),
-        .b(read_data),
-        //.c(pc + 4),
-       // .d(),
-        .sel(write_back_source[0]),
-        .out(write_data) */
-    
-    
-
-
-
-//Decode with func3 on alu maybe, func7 for specific instructions
 endmodule

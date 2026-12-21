@@ -16,3 +16,6 @@ testbenches/R_tb.sv
 testbenches/I_ALU_tb.sv
 testbenches/I_LOAD_tb.sv
 testbenches/S_tb.sv
+testbenches/B_tb.sv
+testbenches/U_J_tb.sv
+

@@ -35,11 +35,6 @@ import Map_pkg::*;
 
 always_comb begin
         
-    //test
-    pc_source = 0;
-    
-
-    //Default
 
     //self explanatory
     reg_write = 1'b0;
@@ -60,7 +55,7 @@ always_comb begin
     //Self explanatory
     branch = 1'b0;
     jump = 1'b0;
-
+    is_store = 1'b0;
     case(op)
         OPCODE_R : begin
             reg_write = 1;
@@ -126,26 +121,61 @@ always_comb begin
         end
 
         OPCODE_B: begin
-            
+            reg_write = 0;
+            mem_write = 0;
+            imm_source = 3'b010;
+            //alu_op_decode
+            alu_op_decode = ALU_OP_BRANCH;
+            alu_source = 0;
+            is_store = 0;
+            branch = 1;
+            jump = 0;
+            second_add_source = 00;
+
         end
 
         OPCODE_U_LUI:begin
-            
+            imm_source = 3'b100;
+            mem_write = 0;
+            reg_write = 1;
+            write_back_source = 2'b11;
+            branch = 0;
+            jump = 0;
+            second_add_source = 2'b01;
         end
 
         OPCODE_U_AUIPC:begin
-            
+            imm_source = 3'b100;
+            mem_write = 0;
+            reg_write = 1;
+            write_back_source = 2'b11;
+            branch = 0;
+            jump = 0;
+            second_add_source = 2'b00;
         end
 
         OPCODE_JAL:begin
-            
+            branch = 0;
+            jump = 1;
+            write_back_source = 2'b10;
+            imm_source = 3'b011;
+            mem_write = 0;
+            reg_write = 1;
+            second_add_source = 2'b00;
         end
 
         OPCODE_JALR:begin
-            
+            branch = 0; 
+            jump = 1;
+            write_back_source = 2'b10;
+            imm_source = 3'b000;
+            mem_write = 0;
+            reg_write = 1;
+            second_add_source = 2'b10;
         end
 
         default: jump = 0;
+
         endcase
     end
     
@@ -199,16 +229,26 @@ always_comb begin
                     F3_OR:  alu_control = ALU_OR;
                     
                 endcase
-            end
-
-            
-            
-            
+            end    
         endcase
-
     end
+    logic assert_branch;
+    always_comb begin : branch_decoder
+        case(funct3)
+            //Sub to check if 0 or not(equal), ALU control for 0
+            F3_BEQ: assert_branch = alu_zero;
+
+            F3_BNE: assert_branch = ~alu_zero;
+            //Less/greater than signed
+            F3_BGEU, F3_BGE: assert_branch = ~alu_last_bit;
+            //Less/greater than unsigned
+            F3_BLTU, F3_BLT: assert_branch = alu_last_bit;
+            default: assert_branch = 0;
+        endcase
+    end
+    assign pc_source = (assert_branch && branch)|| jump;
+    
 endmodule
-//Load decoder soon
 
 module load_store_decoder (
     input logic [31:0] alu_result_address,
@@ -225,12 +265,10 @@ always @(*) begin
     load_unsigned = 0;
     case(is_store)
         0:
-
             case(f3)
                 F3_LB: begin
                     byte_enable = byte_mask(alu_result_address[1:0]);
                 end
-
                 F3_LH: begin
                     case(alu_result_address[1:0])
                         //Handle misasligned 01s
@@ -240,7 +278,6 @@ always @(*) begin
                         default: byte_enable = 4'b0000;
                     endcase
                 end
-
                 F3_LW: begin
                     byte_enable = (alu_result_address[1:0] == 2'b00)
                   ? 4'b1111
@@ -294,7 +331,6 @@ always @(*) begin
 
 end
 
-
 function automatic logic [3:0] byte_mask(
     input logic [1:0] offset
 );
@@ -306,6 +342,8 @@ function automatic logic [3:0] byte_mask(
         default: byte_mask = 4'b0000;
     endcase
 endfunction
+
+
 
 endmodule
 

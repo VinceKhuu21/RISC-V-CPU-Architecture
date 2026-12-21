@@ -1,4 +1,4 @@
-TB = ADDI_tb
+mTB = ADDI_tb
 
 .PHONY: test
 test:

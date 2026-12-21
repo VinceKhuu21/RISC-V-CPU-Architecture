@@ -7,13 +7,14 @@ module ALU_TB;
 
     wire [31:0] out;
     wire zero;
-
+    wire last_bit;
     ALU dut(
         .a(a),
         .b(b),
         .control(sel),
         .out(out),
-        .zero(zero)
+        .zero(zero),
+        .alu_last_bit(last_bit)
     );
 
     initial begin
@@ -30,7 +31,7 @@ module ALU_TB;
         //So or is 7
         check(3'b011, 32'd5, 32'd3, 32'd7); 
 
-
+    
         check(3'b100, 32'd5, 32'd3, 32'd0); 
 
         $finish;
@@ -43,7 +44,7 @@ module ALU_TB;
 
         //Learnt how to make a task(basically a func tbh)
     task automatic check(
-        input [2:0] tSel,
+        input [3:0] tSel,
         input [31:0] tA, tB, expected
     );
         a = tA;

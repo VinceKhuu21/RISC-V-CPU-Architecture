@@ -9,6 +9,8 @@ RISC-V Architecture (Single Cycled) study, will verify soon, supports
 Based off - Digital Design and Computer Architecture, RISC-V Edition, Book by David Harris and Sarah Harris
     -Video Lectures: https://www.youtube.com/playlist?list=PLihpcYZvHnUsBJMHoQdI4Lbn2AMYBMOy_
     https://www.youtube.com/playlist?list=PLLiBa0fPYZ26icHJgycB1T5QLUMqYP9To
+Documentation from the website
+    https://docs.riscv.org/reference/isa/v20260120/unpriv/rv32.html
 Holy core's RISC V Cpu course
     https://github.com/0BAB1/HOLY_CORE_COURSE
 Green sheet/truth table for instructions
