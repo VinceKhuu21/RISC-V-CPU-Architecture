@@ -1,3 +1,4 @@
+//Nothing special here, just normal C code
 int fibonacci(int n) {
     int a = 0;
     int b = 1;
