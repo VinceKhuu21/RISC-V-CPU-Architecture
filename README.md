@@ -24,15 +24,4 @@ and used same method of switch statements with named variables that represent va
 Rest of the CPU shouldn't look as close to holy since I made these through looking at single cycle diagrams and lecture vids
 
 TODO:
-Writeback - Done, undide the hardcode for alu source as well
-ALU decoder, done
-L/S decoder done
-L instruction working
-S instructions working
-PC source & branch
-
-Finish OP decoder
-
-Pretty much it?
-
-General flow: PC
+Automation, better testbenches, documentation etc

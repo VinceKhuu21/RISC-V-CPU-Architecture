@@ -7,7 +7,7 @@ module ALU_TB;
 
     wire [31:0] out;
     wire zero;
-    wire last_bit;
+    logic last_bit;
     ALU dut(
         .a(a),
         .b(b),
