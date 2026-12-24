@@ -33,7 +33,9 @@ module ALU_TB;
 
     
         check(3'b100, 32'd5, 32'd3, 32'd0); 
-
+        if(last_bit == 0)
+            $display("Last bit = %b", last_bit);
+        
         $finish;
     end
 

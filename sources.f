@@ -6,18 +6,18 @@ CPU/Memory.sv
 CPU/ALU.sv
 CPU/Control.sv
 CPU/Cpu.sv
-testbenches/ALU_TB.sv
-testbenches/LW_tb.sv
-testbenches/register_tb.sv
-testbenches/mux_tb.sv
-testbenches/SW_tb.sv
-testbenches/ADDI_tb.sv
-testbenches/R_tb.sv
-testbenches/I_ALU_tb.sv
-testbenches/I_LOAD_tb.sv
-testbenches/S_tb.sv
-testbenches/B_tb.sv
-testbenches/U_J_tb.sv
-testbenches/Programs_tb.sv
+Testbenches/ALU_TB.sv
+Testbenches/LW_tb.sv
+Testbenches/register_tb.sv
+Testbenches/mux_tb.sv
+Testbenches/SW_tb.sv
+Testbenches/ADDI_tb.sv
+Testbenches/R_tb.sv
+Testbenches/I_ALU_tb.sv
+Testbenches/I_LOAD_tb.sv
+Testbenches/S_tb.sv
+Testbenches/B_tb.sv
+Testbenches/U_J_tb.sv
+Testbenches/Programs_tb.sv
 
 

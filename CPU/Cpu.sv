@@ -124,7 +124,7 @@ module Cpu (
     load_store_decoder LS_Decoder (
         .alu_result_address(ALU_Out),
         .f3(instruction[14:12]),
-        .reg_read(read2),
+       // .reg_read(read2),
         .is_store(mem_write),
         .byte_enable(byte_enable),
         .load_unsigned(load_unsigned)

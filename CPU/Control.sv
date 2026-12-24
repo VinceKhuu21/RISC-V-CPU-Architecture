@@ -34,7 +34,7 @@ module Control(
 logic [1:0] alu_op_decode;
 logic branch;
 logic jump;
-logic is_store;
+
 
 import Map_pkg::*;
 
@@ -60,7 +60,7 @@ always_comb begin
     //Self explanatory
     branch = 1'b0;
     jump = 1'b0;
-    is_store = 1'b0;
+
 
     trap = 1'b0;
     trap_cause = 32'd0;
@@ -105,7 +105,7 @@ always_comb begin
             alu_source = 1; //send mux to imm
 
             write_back_source = 01; //Read mem back to reg
-            is_store = 0;
+          
             //No B/J
             branch = 0;
             jump = 0;
@@ -118,7 +118,6 @@ always_comb begin
             imm_source = 3'b001;
 
             //write back dont matter for S
-            is_store = 1;
             alu_op_decode = 00;
             alu_source = 1;
 
@@ -135,7 +134,7 @@ always_comb begin
             //alu_op_decode
             alu_op_decode = ALU_OP_BRANCH;
             alu_source = 0;
-            is_store = 0;
+           
             branch = 1;
             jump = 0;
             second_add_source = 00;
@@ -252,6 +251,8 @@ always_comb begin
                     F3_BLT, F3_BGE: alu_control = ALU_SLT;
                     //Less/greater than unsigned
                     F3_BLTU, F3_BGEU: alu_control = ALU_SLTU;
+
+                    default: alu_control = ALU_ADD;
                 endcase
 
 
@@ -308,7 +309,7 @@ endmodule
 module load_store_decoder (
     input logic [31:0] alu_result_address,
     input logic [2:0] f3,
-    input logic [31:0] reg_read,
+    //input logic [31:0] reg_read,
     input logic is_store,
     output logic [3:0] byte_enable,
     //output logic [31:0] data,

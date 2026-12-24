@@ -1,16 +1,11 @@
 {
-  "flags": "-f sources.f",
-  "index": [
-    {
-      "dirs": [
-        "rtl"
-      ],
-      "excludeDirs": [
-        "build",
-        "sim",
-        "node_modules"
-      ]
-    }
-  ],
-  "build": "sources.f"
+    "index": [
+        {
+            "dirs": [
+                "CPU",
+                "Testbenches"
+            ]
+        }
+    ],
+    "build": "sources.f"
 }
