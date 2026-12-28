@@ -3,10 +3,22 @@
 module LW_tb;
     logic clk, rst;
     
+    logic trap;
+    logic [31:0] trap_cause;
+    logic [31:0] trap_pc;
+
     Cpu dut(
         .clk(clk),
-        .rst(rst)
+        .rst(rst),
+        .trap(trap),
+        .trap_cause(trap_cause),
+        .trap_pc(trap_pc)
     );
+    always @(posedge clk) begin
+        if (!rst && trap)
+            $fatal(1, "Unexpected trap: cause=%d PC=%h",
+                trap_cause, trap_pc);
+    end
 
     initial begin
         clk = 1'b0;

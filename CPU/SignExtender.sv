@@ -12,8 +12,8 @@ module SignExtender(
 
     //Need to sign extend immediate since alu uses 32 bits for arithmatic
 );
-    //Why do i need comb here?
-    always_comb begin
+    //Usually use always_comb since its more modern, but icarus verilog sends weird stuff in compiler if I use always_comb sooo
+    always @(*) begin
         
         //Select where the I bits are found
         //Decoder pretty much

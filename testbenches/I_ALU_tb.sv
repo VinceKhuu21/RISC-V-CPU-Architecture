@@ -3,16 +3,27 @@
 module I_ALU_tb;
     logic clk, rst;
 
-    Cpu dut (
-        .clk(clk),
-        .rst(rst)
-    );
+    logic trap;
+    logic [31:0] trap_cause;
+    logic [31:0] trap_pc;
 
+    Cpu dut(
+        .clk(clk),
+        .rst(rst),
+        .trap(trap),
+        .trap_cause(trap_cause),
+        .trap_pc(trap_pc)
+    );
+    always @(posedge clk) begin
+        if (!rst && trap)
+            $fatal(1, "Unexpected trap: cause=%d PC=%h",
+                trap_cause, trap_pc);
+    end
     initial begin
         clk = 1'b0;
         forever #5 clk = ~clk;
     end
-
+    
     // Reset CPU, then set the source register.
     task automatic setup(input logic [31:0] source_value);
         @(negedge clk);

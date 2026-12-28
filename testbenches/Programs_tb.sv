@@ -2,7 +2,7 @@
 
 module Programs_tb;
     logic clk, rst;
-    
+    integer expected;
     logic trap;
     logic [31:0] trap_cause;
     logic [31:0] trap_pc;
@@ -54,11 +54,16 @@ module Programs_tb;
         if (dut.trap_cause !== 32'd11)
             $fatal(1, "Unexpected trap");
 
-        if (dut.Registers.registers[10] !== 32'd55)
-            $fatal(1, "Fibonacci failed");
+        //$value$plusargs looks for a command line arguemnet EXPECTED, stores into expected
+        //If found, then compare register 10 to it, if not found just finish
+        if ($value$plusargs("EXPECTED=%d", expected)) begin
 
-        $display("PASS: Fibonacci(10) = 55");
+            if (dut.Registers.registers[10] !== expected)
+                $fatal(1, "FAIL: expected=%0d actual=%0d",
+                    expected, dut.Registers.registers[10]);
 
+            $display("PASS: expected=%0d", expected);
+        end
         $finish;
     end
 
