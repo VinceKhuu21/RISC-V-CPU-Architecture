@@ -14,7 +14,7 @@ programs = [
     {"program": "GCD",                "input": 48, "input2": 18, "expected": 6}
 ]
 
-# Recognized numerical outputs from SystemVerilog
+# Recognized outputs from SystemVerilog
 metrics = [
     "CYCLES",
     "INSTRUCTIONS",
@@ -46,7 +46,7 @@ for config in programs:
 
         print(f"[{count}/{total}] Running {config['program']} {opt}")
 
-        # Execute Makefile
+        # Execute Makefile with fstrings
         result = subprocess.run(
             [
                 "mingw32-make",
@@ -114,10 +114,6 @@ for config in programs:
 
 print("All simulations completed successfully!")
 
-# Convert list of dictionaries into DataFrame
 df = pd.DataFrame(rows)
 
-print(df)
-
-# Export measurements
 df.to_csv("results.csv", index=False)

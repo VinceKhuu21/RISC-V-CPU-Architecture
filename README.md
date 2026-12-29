@@ -1,8 +1,10 @@
 # RISC-V-CPU-Architecture
 
-Risc V CPU/Processor
+RISC-V Architecture (Single Cycled) study
+Implemented 40/40 instructions, working towards RV32I compliance
 
-RISC-V Architecture (Single Cycled) study, will verify soon, supports
+Ran benchmarks on how GCD, Recursive & Iterative Fibonacci sequence, Bubble Sort, Binary Search, Array Sum would be affected by GCC's optimization levels
+Used python + pandas + matlib to display and format data
 
 -In SystemVerilog with Icarus and GTKwave in VScode
 
