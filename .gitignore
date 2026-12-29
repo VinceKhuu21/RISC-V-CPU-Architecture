@@ -13,7 +13,7 @@ sims/
 vcds/
 
 # Generated benchmark results
-*.csv
+#*.csv
 
 # Python
 __pycache__/

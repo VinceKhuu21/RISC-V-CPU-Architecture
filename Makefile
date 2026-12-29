@@ -38,6 +38,8 @@ hex: compile
 
 # Compile SystemVerilog, self explanatory 
 sim:
+sim:
+	if not exist sims mkdir sims
 	iverilog -g2012 -Wall -s $(TB) -o sims/$(TB)_sim -f sources.f
 
 # Run simulation
