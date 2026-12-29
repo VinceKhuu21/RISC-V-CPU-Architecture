@@ -1,0 +1,28 @@
+#Compiled programs
+*.elf
+*.hex
+*.o
+*.bin
+
+# Simulation outputs
+*.vcd
+*.fst
+*.vvp
+*_sim
+sims/
+vcds/
+
+# Generated benchmark results
+*.csv
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Editor settings
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
